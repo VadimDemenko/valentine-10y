@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Валентинка 💘</title>
+
+  <style>
+    :root{
+      --bg1:#07101f;
+      --bg2:#0b1a33;
+      --text:#101828;
+      --muted:#667085;
+      --pink:#ff3b8b;
+      --pink2:#ff5aa1;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+      --safeTop: env(safe-area-inset-top, 0px);
+      --safeBottom: env(safe-area-inset-bottom, 0px);
+      --safeLeft: env(safe-area-inset-left, 0px);
+      --safeRight: env(safe-area-inset-right, 0px);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; }
+
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(255,59,139,.25), transparent 55%),
+        radial-gradient(900px 700px at 80% 30%, rgba(88,101,242,.22), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      overflow:hidden;
+    }
+
+    .wrap{
+      height:100%;
+      padding: calc(14px + var(--safeTop)) calc(18px + var(--safeRight)) calc(18px + var(--safeBottom)) calc(18px + var(--safeLeft));
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .phone{
+      width:min(420px, 100%);
+      height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding-top: 14px;
+    }
+
+    .card{
+      width:100%;
+      max-height: calc(100vh - 28px - var(--safeTop) - var(--safeBottom));
+      min-height: 64vh;
+
+      display:flex;
+      flex-direction:column;
+
+      background: rgba(255,255,255,.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+      padding: 22px 18px 18px;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:auto 0 0 0;
+      height: 30%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.92));
+      pointer-events:none;
+      z-index: 0;
+    }
+
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index: 2;
+    }
+
+    .hero{
+      flex: 1;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      padding-top: 12px;
+      position:relative;
+      z-index: 1;
+    }
+
+    .hero img{
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0px); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    h1{
+      margin: 6px 0 0;
+      font-size: 24px;
+      line-height: 1.15;
+      text-align:center;
+      letter-spacing: .2px;
+    }
+
+    .sub{
+      margin:0;
+      color: var(--muted);
+      text-align:center;
+      font-size: 16px;
+      line-height:1.35;
+      padding: 12px 26px 0;
+    }
+
+    .cta{
+      margin-top: auto;
+      width:100%;
+      padding-top: 14px;
+      position:relative;
+      z-index: 3;
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap: nowrap;
+    }
+
+    .actions.single{
+      justify-content:center;
+    }
+
+    .btn{
+      border:0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow .16s ease, background .16s ease, opacity .16s ease;
+      white-space: nowrap;
+      max-width: 100%;
+      touch-action: manipulation; /* важно: уменьшает “призрачные” клики/зумы */
+    }
+    .btn:active{ transform: scale(.98); }
+
+    .btn-yes{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:#fff;
+      box-shadow: 0 10px 20px rgba(255,59,139,.32);
+    }
+
+    .btn-no{
+      background: rgba(16,24,40,.06);
+      color:#101828;
+      border: 1px solid rgba(16,24,40,.10);
+      font-weight: 600;
+      padding: 12px 14px;
+      min-width: 190px;
+      text-align:center;
+    }
+
+    .heart{
+      position:absolute;
+      width:12px;
+      height:12px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      border-radius: 2px;
+      opacity: 0;
+      animation: pop 900ms ease forwards;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:12px;height:12px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+    .heart::before{ left:-6px; top:0; }
+    .heart::after{ top:-6px; left:0; }
+
+    @keyframes pop{
+      0%{ opacity:0; transform: translateY(8px) rotate(45deg) scale(.6); }
+      20%{ opacity:.9; }
+      100%{ opacity:0; transform: translateY(-80px) rotate(45deg) scale(1.15); }
+    }
+
+    .final{ display:none; padding-top: 18px; padding-bottom: 8px; }
+    .final.show{ display:block; }
+    .question.hide{ display:none; }
+
+    .final h2{
+      margin: 6px 0 8px;
+      text-align:center;
+      font-size: 22px;
+      line-height:1.2;
+    }
+    .final p{
+      margin:0;
+      text-align:center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height:1.35;
+    }
+    .final img{
+      width: 240px;
+      height: 240px;
+      margin: 12px auto 0;
+      display:block;
+      object-fit: contain;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+
+    .footer{
+      margin-top: 16px;
+      display:flex;
+      justify-content:center;
+      position:relative;
+      z-index: 3;
+    }
+
+    .btn-again{
+      background: rgba(16,24,40,.06);
+      border: 1px solid rgba(16,24,40,.10);
+      color:#101828;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 14px;
+      touch-action: manipulation;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero img { animation: none; }
+      .heart { animation: none; display:none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="phone">
+      <div class="card" id="card">
+        <div class="hearts" id="hearts"></div>
+
+        <!-- Экран вопроса -->
+        <section class="question" id="question">
+          <div class="hero">
+            <img src="./assets/bear.jpg" alt="Котик" />
+            <h1 id="title">Будешь моей валентинкой?<br>💘💘💘💘💘</h1>
+
+            <!-- ВОТ ЭТА ФРАЗА МЕНЯЕТСЯ ПО ШАГАМ -->
+            <p class="sub" id="subtitle">Есть только один правильный вариант 😇</p>
+
+            <div class="cta">
+              <div class="actions" id="actions">
+                <button class="btn btn-yes" id="yesBtn" type="button">Да ❤️</button>
+                <button class="btn btn-no" id="noBtn" type="button">Не уверена…</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Экран финала -->
+        <section class="final" id="final">
+          <div class="hero final-hero">
+            <h2>Я знал! 😎💖</h2>
+            <p>С 14 февраля и 10-летием нас, любимая. Пойдём обниматься и вкусно поедим 😄</p>
+            <img src="./assets/cats.gif" alt="Котики" />
+            <div class="footer">
+              <button class="btn btn-again" id="againBtn" type="button">Ещё раз</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Чёткий конечный сценарий (без бесконечного цикла):
+     * Каждый “шаг” задаёт:
+     * - label кнопки “не уверена”
+     * - subtitle (вместо “Есть только один правильный вариант…”)
+     *
+     * На последнем шаге “не уверена” исчезает -> остаётся только “Да”.
+     */
+    const STEPS = [
+      {
+        noLabel: "Не уверена…",
+        subtitle: "Есть только один правильный вариант 😇"
+      },
+      {
+        noLabel: "Всё ещё не уверена…",
+        subtitle: "Подумай ещё разочек 🙂"
+      },
+      {
+        noLabel: "Я всё ещё не уверена…",
+        subtitle: "Ну пожалуйстааа 😇"
+      },
+      {
+        noLabel: "Хмм… не уверена…",
+        subtitle: "Я верю, что ты нажмёшь «Да» 😌"
+      },
+      {
+        noLabel: "Ну не знаю…",
+        subtitle: "Ты правда не нажмешь «Да»? 😢"
+      },
+      {
+        noLabel: null, // => убираем кнопку
+        subtitle: "Осталась только кнопка «Да». Не отвертишься 😄"
+      }
+    ];
+
+    const HEARTS_PER_CLICK = 8;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const subtitle = document.getElementById("subtitle");
+    const hearts = document.getElementById("hearts");
+    const actions = document.getElementById("actions");
+
+    const question = document.getElementById("question");
+    const final = document.getElementById("final");
+    const againBtn = document.getElementById("againBtn");
+
+    // рост “Да” без transform scale
+    let yesLevel = 0;
+    const YES_BASE_FONT = 15;
+    const YES_BASE_PAD_Y = 12;
+    const YES_BASE_PAD_X = 14;
+    const YES_FONT_STEP = 3;
+    const YES_PAD_STEP_Y = 2;
+    const YES_PAD_STEP_X = 4;
+
+    let stepIndex = 0;
+
+    // анти-дабл-триггер (против pointer+ghost click и пр.)
+    let lastPressAt = 0;
+    const PRESS_LOCK_MS = 260;
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function applyYesSize() {
+      const font = YES_BASE_FONT + yesLevel * YES_FONT_STEP;
+      const py = YES_BASE_PAD_Y + yesLevel * YES_PAD_STEP_Y;
+      const px = YES_BASE_PAD_X + yesLevel * YES_PAD_STEP_X;
+
+      const clampedFont = Math.min(font, 44);
+
+      yesBtn.style.fontSize = clampedFont + "px";
+      yesBtn.style.padding = py + "px " + px + "px";
+    }
+
+    function spawnHearts(x, y, count){
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+
+        const dx = (Math.random() - 0.5) * 90;
+        const dy = (Math.random() - 0.5) * 20;
+
+        h.style.left = (x + dx) + "px";
+        h.style.top  = (y + 10 + dy) + "px";
+
+        const hueShift = Math.floor((Math.random() * 16) - 8);
+        h.style.filter = `hue-rotate(${hueShift}deg)`;
+
+        hearts.appendChild(h);
+        setTimeout(() => h.remove(), 950);
+      }
+    }
+
+    function clickPointFromEvent(e, fallbackEl){
+      const rect = fallbackEl.getBoundingClientRect();
+      const clientX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : e.clientX;
+      const clientY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : e.clientY;
+
+      const x = Number.isFinite(clientX) ? clientX - rect.left : rect.width / 2;
+      const y = Number.isFinite(clientY) ? clientY - rect.top  : rect.height / 2;
+      return { x, y };
+    }
+
+    function renderStep() {
+      const s = STEPS[stepIndex];
+
+      subtitle.textContent = s.subtitle;
+
+      if (s.noLabel == null) {
+        // остаётся только “Да”
+        noBtn.style.display = "none";
+        actions.classList.add("single");
+      } else {
+        noBtn.style.display = "";
+        actions.classList.remove("single");
+        noBtn.textContent = s.noLabel;
+      }
+    }
+
+    function pressLock() {
+      const now = Date.now();
+      if (now - lastPressAt < PRESS_LOCK_MS) return false;
+      lastPressAt = now;
+      return true;
+    }
+
+    function onNo(e){
+      if (!pressLock()) return;
+
+      // сердечки
+      const p = clickPointFromEvent(e, noBtn);
+      spawnHearts(p.x, p.y, HEARTS_PER_CLICK);
+
+      // двигаем шаги до финального (последний индекс)
+      if (stepIndex < STEPS.length - 1) {
+        stepIndex++;
+      }
+
+      // растим “Да” пока есть “не уверена”
+      if (stepIndex <= STEPS.length - 1) {
+        yesLevel++;
+        applyYesSize();
+      }
+
+      renderStep();
+    }
+
+    function onYes(e){
+      if (!pressLock()) return;
+
+      const p = clickPointFromEvent(e, yesBtn);
+      spawnHearts(p.x, p.y, 18);
+
+      setTimeout(() => {
+        question.classList.add("hide");
+        final.classList.add("show");
+      }, 180);
+    }
+
+    function reset(){
+      stepIndex = 0;
+      yesLevel = 0;
+
+      yesBtn.style.fontSize = "";
+      yesBtn.style.padding = "";
+      noBtn.style.display = "";
+      actions.classList.remove("single");
+
+      final.classList.remove("show");
+      question.classList.remove("hide");
+
+      renderStep();
+    }
+
+    // Старт
+    renderStep();
+
+    // ВАЖНО: ОДНО событие, чтобы не было “двойных” срабатываний
+    // pointerup работает и для мыши, и для тача.
+    noBtn.addEventListener("pointerup", onNo);
+    yesBtn.addEventListener("pointerup", onYes);
+    againBtn.addEventListener("pointerup", reset);
+  </script>
+</body>
+</html>
